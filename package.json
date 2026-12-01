@@ -6,7 +6,9 @@
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
     "mysql2": "^3.14.1",
-    "pg": "^8.14.0"
+    "pg": "^8.14.0",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1"
   },
   "name": "backend-for-english-app",
   "version": "1.0.0",
