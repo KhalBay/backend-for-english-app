@@ -15,10 +15,11 @@ app.use(express.json())
 
 // 1. Сначала подключаем Swagger
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
-    swaggerOptions: {
-        url: '/english/api-docs.json', // Указываем, где брать JSON (если он генерируется)
-        // или если ты отдаешь JSON отдельно, укажи правильный путь
-    }
+    customCssUrl: '/english/swagger-ui/swagger-ui.css',
+    customJs: [
+        '/english/swagger-ui/swagger-ui-bundle.js',
+        '/english/swagger-ui/swagger-ui-standalone-preset.js'
+    ]
 }));
 // 2. Потом ваши роуты
 app.use(authRoutes)
