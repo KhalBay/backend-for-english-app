@@ -14,8 +14,12 @@ app.use(cors())
 app.use(express.json())
 
 // 1. Сначала подключаем Swagger
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec))
-
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
+    swaggerOptions: {
+        url: '/english/api-docs.json', // Указываем, где брать JSON (если он генерируется)
+        // или если ты отдаешь JSON отдельно, укажи правильный путь
+    }
+}));
 // 2. Потом ваши роуты
 app.use(authRoutes)
 app.use(scoresRoutes)
